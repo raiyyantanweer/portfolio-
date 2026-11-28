@@ -5,7 +5,7 @@
     Motion**. Styled with a neo-brutalist cream/yellow editorial layout, dark mode, individual project write-up
     pages, and an interactive draggable desktop canvas.
 
-    **Live site:** https://portfolio-eta-sooty-jklmbdv2pu.vercel.app/
+    **Live site:** <https://portfolio-eta-sooty-jklmbdv2pu.vercel.app/>
 
     ---
 
