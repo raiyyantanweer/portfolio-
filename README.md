@@ -66,8 +66,4 @@
       work/                   # Project screenshots
       og.png                  # Open Graph preview image
   ──────
-  Contact
-
-  • Email: raiyyantanweer839@gmail.com
-  • GitHub: https://github.com/raiyyantanweer
-  • LinkedIn: https://linkedin.com/in/raiyyan-tanweer-12a84b395
+  Live URL : https://portfolio-eta-sooty-jklmbdv2pu.vercel.app/
