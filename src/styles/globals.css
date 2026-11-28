@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #F4F1EA;
+  --surface: #FBFAF6;
+  --ink: #141414;
+  --muted: #5B5B55;
+  --accent: #FFD60A;
+  --line: #141414;
+  --grid: rgba(20, 20, 20, 0.07);
+  --glow: rgba(255, 214, 10, 0.32);
+  --cursor-glow: rgba(255, 214, 10, 0.24);
+  --nav-bg: rgba(244, 241, 234, 0.85);
+  --accent-ink: #141414;
+}
+
+[data-theme="dark"] {
+  --bg: #15151F;
+  --surface: #1C1C2A;
+  --ink: #C9CCF5;
+  --muted: #8E91B8;
+  --accent: #E3B778;
+  --line: #C9CCF5;
+  --grid: rgba(201, 204, 245, 0.07);
+  --glow: rgba(227, 183, 120, 0.18);
+  --cursor-glow: rgba(227, 183, 120, 0.14);
+  --nav-bg: rgba(21, 21, 31, 0.85);
+  --accent-ink: #15151F;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Keyboard focus ring for all interactive controls */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--line);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* Neo-brutalist shared primitives */
+.nb-card {
+  background-color: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.nb-pill {
+  border-radius: 9999px;
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.nb-interactive {
+  transition:
+    transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.nb-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--line);
+}
+
+.nb-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--line);
+}
+
+@keyframes hero-grid-drift {
+  0% {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 0, 74px 74px, 74px 74px;
+  }
+}
+
+/* Hero square grid (74px cells) + top-left soft accent radial glow */
+.hero-grid-bg {
+  background-image:
+    radial-gradient(circle at 12% 16%, var(--glow) 0%, transparent 48%),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, 74px 74px, 74px 74px;
+  background-position: 0 0, 0 0, 0 0;
+  animation: hero-grid-drift 10s linear infinite;
+}
+
+/* Infinite canvas desk square grid */
+.canvas-grid-bg {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 74px 74px;
+}
+
+/* Text link with accent underline that fills upward on hover */
+.nb-highlight-link {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.28em;
+  transition:
+    background-size 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 160ms ease;
+}
+
+.nb-highlight-link:hover,
+.nb-highlight-link:focus-visible {
+  background-size: 100% 100%;
+  color: var(--accent-ink);
+}
+
+/* Blend cursor glow cleanly without washing out ink contrast */
+.cursor-glow-layer {
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .cursor-glow-layer {
+  mix-blend-mode: screen;
+}
+
+/* Hide native cursor on desktop when the custom dot cursor is active */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html,
+  body,
+  *,
+  *::before,
+  *::after {
+    cursor: none !important;
+  }
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor *,
+html.has-custom-cursor *::before,
+html.has-custom-cursor *::after {
+  cursor: none !important;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .nb-interactive:hover,
+  .nb-interactive:active {
+    transform: none;
+  }
+}
