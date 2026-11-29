@@ -105,7 +105,7 @@ body {
     linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
   background-size: 100% 100%, 74px 74px, 74px 74px;
   background-position: 0 0, 0 0, 0 0;
-  animation: hero-grid-drift 10s linear infinite;
+  animation: hero-grid-drift 2.8s linear infinite;
 }
 
 /* Infinite canvas desk square grid */

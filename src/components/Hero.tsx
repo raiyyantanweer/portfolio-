@@ -1,15 +1,82 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { site } from "@/content/site";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
+
+const GRID_CELL_SIZE = 74;
 
 /**
  * Full-bleed neo-brutalist hero with 74px grid, top-left radial accent glow, stacked display name, and CTAs.
  */
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl || prefersReducedMotion) {
+      return;
+    }
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    let elapsed = 0;
+    let offsetX = 0;
+    let offsetY = 0;
+    let isVisible = true;
+
+    // Override CSS fallback keyframe so rAF drives smooth, organic multi-directional drift.
+    sectionEl.style.animation = "none";
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (isVisible && !document.hidden) {
+        elapsed += dt;
+        const angle =
+          0.45 + elapsed * 0.14 + Math.sin(elapsed * 0.23) * 0.85;
+        const speed = 28 + 5 * Math.sin(elapsed * 0.37);
+
+        offsetX =
+          (((offsetX + Math.cos(angle) * speed * dt) % GRID_CELL_SIZE) +
+            GRID_CELL_SIZE) %
+          GRID_CELL_SIZE;
+        offsetY =
+          (((offsetY + Math.sin(angle) * speed * dt) % GRID_CELL_SIZE) +
+            GRID_CELL_SIZE) %
+          GRID_CELL_SIZE;
+
+        const pos = `${offsetX.toFixed(2)}px ${offsetY.toFixed(2)}px`;
+        sectionEl.style.backgroundPosition = `0 0, ${pos}, ${pos}`;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting);
+        if (isVisible) {
+          lastTime = performance.now();
+        }
+      },
+      { threshold: 0 },
+    );
+    observer.observe(sectionEl);
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      sectionEl.style.animation = "";
+      sectionEl.style.backgroundPosition = "";
+    };
+  }, [prefersReducedMotion]);
 
   const itemAnimation = prefersReducedMotion
     ? {}
@@ -21,6 +88,7 @@ export function Hero() {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       className="hero-grid-bg relative flex min-h-[calc(100svh-74px)] items-center border-b-2 border-[var(--line)] py-16 sm:py-24"
     >
